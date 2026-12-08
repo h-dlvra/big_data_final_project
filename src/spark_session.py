@@ -1,10 +1,6 @@
-"""SparkSession connectée au S3 d'Onyxia (même configuration que le lab PySpark silver)."""
 import os
 from pyspark.sql import SparkSession
 
-# Le service vscode-pyspark a une limite de 2 Gio, dont ~750 Mo pris par VS Code, mais la JVM
-# voit les 24 cœurs du nœud et dimensionne ses pools (GC, Netty, JIT) en conséquence : OOMKilled.
-# On borne donc Spark : 1 cœur, 480 Mo de heap (minimum accepté par Spark) et des limites sur la mémoire hors heap.
 JVM_OPTS = ("-XX:ActiveProcessorCount=1 -XX:MaxDirectMemorySize=256m -XX:MaxMetaspaceSize=256m "
             "-XX:ReservedCodeCacheSize=96m -XX:+UseSerialGC -Dio.netty.allocator.numDirectArenas=2 "
             "-Dio.netty.allocator.numHeapArenas=2")
@@ -31,7 +27,7 @@ def get_spark(app_name):
             .config("spark.hadoop.fs.s3a.connection.maximum", "8")
         )
     spark = (b.config("spark.sql.session.timeZone", "Europe/Paris")
-             .config("spark.sql.shuffle.partitions", "4")  # petit volume : 200 partitions = surcoût
+             .config("spark.sql.shuffle.partitions", "4")
              .config("spark.ui.showConsoleProgress", "false")
              .config("parquet.block.size", str(16 * 1024 * 1024))
              .getOrCreate())

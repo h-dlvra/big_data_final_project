@@ -1,15 +1,4 @@
 #!/usr/bin/env python3
-"""Étape 1 : construit les données brutes (bronze) du projet, entre 1 et 5 Mo au total.
-
-Sources (Licence Ouverte 2.0) :
-- Géo'DAE, base nationale des défibrillateurs (ministère de la Santé), data.gouv.fr.
-  Le fichier national (geodae.csv, ~78 Mo) dépasse la limite de 5 Mo du projet : on garde
-  les lignes des départements d'Occitanie et une sélection de colonnes. AUCUNE valeur n'est
-  modifiée : les lignes gardées sont recopiées telles quelles (avec leurs erreurs).
-- API Géo (geo.api.gouv.fr) : communes d'Occitanie et leur population légale INSEE.
-
-Usage : python3 src/extract_raw.py --out data/raw
-"""
 import argparse
 import csv
 import io
@@ -20,7 +9,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 GEODAE_URL = "https://www.data.gouv.fr/api/1/datasets/r/edb6a9e1-2f16-4bbf-99e7-c3eb6b90794c"
-REGION_CODE = "76"  # Occitanie
+REGION_CODE = "76"
 DEPTS = ["09", "11", "12", "30", "31", "32", "34", "46", "48", "65", "66", "81", "82"]
 COMMUNES_URL = (
     "https://geo.api.gouv.fr/communes?codeRegion=" + REGION_CODE
@@ -28,8 +17,6 @@ COMMUNES_URL = (
 )
 MIN_BYTES, MAX_BYTES = 1_000_000, 5_000_000
 
-# Colonnes gardées, par ordre d'importance. Si le total dépasse 5 Mo, on retire
-# les dernières colonnes « confort » une par une (les colonnes CORE ne sont jamais retirées).
 CORE = ["c_gid", "c_com_insee", "c_com_cp", "c_lat_coor1", "c_long_coor1",
         "c_etat_fonct", "c_doublon", "c_dae_mobile"]
 EXTRA = ["c_com_nom", "c_acc_lib", "c_acc", "c_date_instal", "c_disp_j", "c_disp_h",
@@ -44,8 +31,6 @@ def fetch(url):
 
 
 def in_scope(row):
-    """Ligne gardée si le code INSEE OU le code postal pointe vers un département d'Occitanie.
-    Filtre volontairement large : les incohérences restent dans le brut pour le nettoyage."""
     insee = (row.get("c_com_insee") or "").strip()
     cp = (row.get("c_com_cp") or "").strip()
     return insee[:2] in DEPTS or cp[:2] in DEPTS
