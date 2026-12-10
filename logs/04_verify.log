@@ -1,0 +1,16 @@
+[2026-12-10 20:41:46] DuckDB 2.0.1 : recalcul en 1.11 s
+dept         departement  nb_dae  population  dae_pour_10k_hab  nb_dae_duckdb  population_duckdb  dae_pour_10k_duckdb  ecart_dae  ecart_pop
+  48              Lozère     149       76486             19.48            149            76486.0                19.48          0        0.0
+  30                Gard    1713      770940             22.22           1713           770940.0                22.22          0        0.0
+  11                Aude     878      379648             23.13            878           379648.0                23.13          0        0.0
+  31       Haute-Garonne    3534     1471468             24.02           3534          1471468.0                24.02          0        0.0
+  46                 Lot     462      176473             26.18            462           176473.0                26.18          0        0.0
+  34             Hérault    3375     1230289             27.43           3375          1230289.0                27.43          0        0.0
+  82     Tarn-et-Garonne     754      265817             28.37            754           265817.0                28.37          0        0.0
+  66 Pyrénées-Orientales    1502      496855             30.23           1502           496855.0                30.23          0        0.0
+  81                Tarn    1230      397352             30.95           1230           397352.0                30.95          0        0.0
+  32                Gers     600      192645             31.15            600           192645.0                31.15          0        0.0
+  65     Hautes-Pyrénées     725      231349             31.34            725           231349.0                31.34          0        0.0
+  12             Aveyron     934      279609             33.40            934           279609.0                33.40          0        0.0
+  09              Ariège     578      155722             37.12            578           155722.0                37.12          0        0.0
+OK : DuckDB retrouve exactement le résultat de Spark pour les 13 départements

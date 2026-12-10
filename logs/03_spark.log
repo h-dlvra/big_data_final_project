@@ -1,0 +1,40 @@
+[2026-12-10 20:39:18] Spark 4.3.0 démarré, base = s3a://user-b-martin-ece/defib (11.8 s)
+[2026-12-10 20:39:30] bronze : 18472 lignes, 15 colonnes (23.8 s)
+[2026-12-10 20:39:33] communes : 4446 lignes (27.6 s)
+  qualité | Ligne CSV mal formée (nombre de colonnes) : 0 lignes -> ligne supprimée (ex. )
+  qualité | Identifiant c_gid en double (même ligne exportée 2 fois) : 0 lignes -> une seule ligne gardée (ex. )
+  qualité | Coordonnées absentes ou non numériques : 0 lignes -> gardée pour le comptage (le département vient du code INSEE) (ex. )
+  qualité | Latitude et longitude inversées : 0 lignes -> valeurs échangées (ex. )
+  qualité | Coordonnées hors d'Occitanie (0/0, autre région, erreur de saisie) : 190 lignes -> coordonnées mises à NULL, ligne gardée (ex. 121788, 129533, 131475)
+  qualité | Code INSEE absent ou mal formé : 3121 lignes -> département déduit du code postal (ex. 121577, 121824, 126316)
+  qualité | Département du code INSEE différent de celui du code postal : 235 lignes -> le code INSEE fait foi (ex. 121788, 141348, 145188)
+  qualité | Hors Occitanie (seul le code postal était en Occitanie) : 125 lignes -> ligne supprimée (ex. 150492, 162474, 186007)
+  qualité | Code INSEE absent mais retrouvé (code postal + nom de commune) : 2978 lignes -> code INSEE complété pour le niveau commune (ex. 121577, 121824, 126316)
+  qualité | Code INSEE inconnu du référentiel ou introuvable (commune fusionnée, faute de frappe) : 137 lignes -> compté au département, pas à une commune (ex. 126333, 141013, 141022)
+  qualité | Signalé comme doublon par le producteur (c_doublon) : 337 lignes -> exclu du comptage (ex. 125891, 126480, 126482)
+  qualité | DAE mobile (dans un véhicule, sans adresse fixe) : 545 lignes -> exclu du comptage (ex. 127449, 127482, 127483)
+  qualité | État différent de « En fonctionnement » (hors service, absent, inconnu) : 118 lignes -> exclu du comptage (ex. 121759, 121813, 124063)
+  qualité | Doublon non signalé (même commune, même point à 10 m près) : 947 lignes -> exclu du comptage (on garde le plus petit c_gid) (ex. 337094, 401422, 401423)
+  qualité | Date d'installation illisible ou dans le futur : 10 lignes -> date mise à NULL (ex. 195194, 351150, 351152)
+[2026-12-10 20:40:44] silver : 18347 lignes, dont 16434 DAE comptés (97.7 s)
+[2026-12-10 20:40:58] silver écrit (112.5 s)
+[2026-12-10 20:41:10] gold écrit (124.6 s)
++----+-------------------+----------+-----------+------+------------------+-----------------+---------------------+----------------+-----------------+---------------------+-----------------+
+|dept|departement        |population|nb_communes|nb_dae|nb_dae_acces_libre|communes_sans_dae|pop_communes_sans_dae|dae_pour_10k_hab|habitants_par_dae|part_pop_sans_dae_pct|rang_moins_equipe|
++----+-------------------+----------+-----------+------+------------------+-----------------+---------------------+----------------+-----------------+---------------------+-----------------+
+|48  |Lozère             |76486     |152        |149   |118               |100              |24491                |19.48           |513.0            |32.0                 |1                |
+|30  |Gard               |770940    |350        |1713  |1159              |86               |41849                |22.22           |450.0            |5.4                  |2                |
+|11  |Aude               |379648    |433        |878   |698               |310              |89100                |23.13           |432.0            |23.5                 |3                |
+|31  |Haute-Garonne      |1471468   |586        |3534  |1845              |340              |125877               |24.02           |416.0            |8.6                  |4                |
+|46  |Lot                |176473    |312        |462   |340               |171              |59022                |26.18           |382.0            |33.4                 |5                |
+|34  |Hérault            |1230289   |341        |3375  |2189              |77               |33339                |27.43           |365.0            |2.7                  |6                |
+|82  |Tarn-et-Garonne    |265817    |195        |754   |504               |63               |21148                |28.37           |353.0            |8.0                  |7                |
+|66  |Pyrénées-Orientales|496855    |226        |1502  |1214              |2                |2678                 |30.23           |331.0            |0.5                  |8                |
+|81  |Tarn               |397352    |314        |1230  |803               |95               |31523                |30.95           |323.0            |7.9                  |9                |
+|32  |Gers               |192645    |458        |600   |431               |242              |49883                |31.15           |321.0            |25.9                 |10               |
+|65  |Hautes-Pyrénées    |231349    |469        |725   |463               |266              |46628                |31.34           |319.0            |20.2                 |11               |
+|12  |Aveyron            |279609    |285        |934   |752               |78               |29148                |33.4            |299.0            |10.4                 |12               |
+|09  |Ariège             |155722    |325        |578   |411               |153              |26290                |37.12           |269.0            |16.9                 |13               |
++----+-------------------+----------+-----------+------+------------------+-----------------+---------------------+----------------+-----------------+---------------------+-----------------+
+
+Total Occitanie : 16434 DAE comptés pour 6,124,653 habitants
