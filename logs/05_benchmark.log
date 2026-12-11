@@ -1,7 +1,0 @@
-{'facteur': 1, 'taille_Mo': 2.9, 'pandas_s': 0.22, 'duckdb_s': 0.22, 'spark_s': 3.76}
-{'facteur': 10, 'taille_Mo': 28.5, 'pandas_s': 1.92, 'duckdb_s': 0.32, 'spark_s': 1.97}
-{'facteur': 30, 'taille_Mo': 85.6, 'pandas_s': 5.65, 'duckdb_s': 0.59, 'spark_s': 2.28}
- facteur  taille_Mo  pandas_s  duckdb_s  spark_s
-       1        2.9      0.22      0.22     3.76
-      10       28.5      1.92      0.32     1.97
-      30       85.6      5.65      0.59     2.28
