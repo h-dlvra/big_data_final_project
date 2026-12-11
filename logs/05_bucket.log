@@ -1,0 +1,15 @@
+2026-12-10 20:38:29  887 Bytes defib/bronze/_manifest.json
+2026-12-10 20:38:29  444.1 KiB defib/bronze/communes_occitanie.json
+2026-12-10 20:38:29    2.7 MiB defib/bronze/geodae_occitanie.csv
+2026-12-10 20:41:10   75.5 KiB defib/gold/dae_par_commune/part-00000-a696d3bf-ab85-4979-b23d-ea07b1f2cd2c-c000.snappy.parquet
+2026-12-10 20:41:04    4.3 KiB defib/gold/dae_par_departement/part-00000-fac3394e-9015-4e81-9275-24fd213aabb7-c000.snappy.parquet
+2026-12-10 20:41:08  971 Bytes defib/gold/dae_par_departement_csv/part-00000-b013dff1-0e79-43f3-81c3-bbf5e3627f60-c000.csv
+2026-12-10 20:40:53   71.6 KiB defib/silver/communes/part-00000-474ce981-9bc2-453e-9ca8-1a310a7beaa2-c000.snappy.parquet
+2026-12-10 20:40:51  333.8 KiB defib/silver/dae/part-00000-ca50d003-b345-49f1-acde-cbf7fc3b183b-c000.snappy.parquet
+2026-12-10 20:40:51  336.2 KiB defib/silver/dae/part-00001-ca50d003-b345-49f1-acde-cbf7fc3b183b-c000.snappy.parquet
+2026-12-10 20:40:51  333.0 KiB defib/silver/dae/part-00002-ca50d003-b345-49f1-acde-cbf7fc3b183b-c000.snappy.parquet
+2026-12-10 20:40:51  333.3 KiB defib/silver/dae/part-00003-ca50d003-b345-49f1-acde-cbf7fc3b183b-c000.snappy.parquet
+2026-12-10 20:40:58    1.7 KiB defib/silver/quality_report/part-00000-15e12fa5-206e-450c-a5fa-74582e3b3d34-c000.csv
+
+Total Objects: 26
+   Total Size: 4.6 MiB

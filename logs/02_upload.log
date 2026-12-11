@@ -1,0 +1,6 @@
+Completed 887 Bytes/3.2 MiB (10.1 KiB/s) with 3 file(s) remainingupload: data/raw/_manifest.json to s3://user-b-martin-ece/defib/bronze/_manifest.json
+Completed 887 Bytes/3.2 MiB (10.1 KiB/s) with 2 file(s) remainingCompleted 445.0 KiB/3.2 MiB (4.4 MiB/s) with 2 file(s) remaining upload: data/raw/communes_occitanie.json to s3://user-b-martin-ece/defib/bronze/communes_occitanie.json
+Completed 445.0 KiB/3.2 MiB (4.4 MiB/s) with 1 file(s) remainingCompleted 3.2 MiB/3.2 MiB (11.4 MiB/s) with 1 file(s) remaining upload: data/raw/geodae_occitanie.csv to s3://user-b-martin-ece/defib/bronze/geodae_occitanie.csv
+2026-12-10 20:33:01  887 Bytes defib/bronze/_manifest.json
+2026-12-10 20:33:01  444.1 KiB defib/bronze/communes_occitanie.json
+2026-12-10 20:33:01    2.7 MiB defib/bronze/geodae_occitanie.csv

@@ -1,0 +1,148 @@
+=== 2026-12-10 20:32:49 CET | user-b-martin-ece | 1. Extraction des données brutes
+Géo'DAE national : 81,648,194 octets téléchargés
+Lignes nationales : 193,958 ; lignes gardées (Occitanie) : 18,472
+Communes (API Géo) : 4,446, 454,753 octets
+{
+  "download_utc": "2026-12-10T19:32:49+00:00",
+  "geodae_url": "https://www.data.gouv.fr/api/1/datasets/r/edb6a9e1-2f16-4bbf-99e7-c3eb6b90794c",
+  "geodae_national_bytes": 81648194,
+  "geodae_national_rows": 193958,
+  "geodae_kept_rows": 18472,
+  "geodae_kept_columns": [
+    "c_gid",
+    "c_com_insee",
+    "c_com_cp",
+    "c_lat_coor1",
+    "c_long_coor1",
+    "c_etat_fonct",
+    "c_doublon",
+    "c_dae_mobile",
+    "c_com_nom",
+    "c_acc_lib",
+    "c_acc",
+    "c_date_instal",
+    "c_etat_valid",
+    "c_nom",
+    "c_expt_rais"
+  ],
+  "communes_url": "https://geo.api.gouv.fr/communes?codeRegion=76&fields=nom,code,codesPostaux,codeDepartement,population&format=json",
+  "communes_rows": 4446,
+  "raw_total_bytes": 3308516,
+  "departements": [
+    "09",
+    "11",
+    "12",
+    "30",
+    "31",
+    "32",
+    "34",
+    "46",
+    "48",
+    "65",
+    "66",
+    "81",
+    "82"
+  ]
+}
+OK : données brutes = 3,308,516 octets (3.31 Mo)
+=== 2026-12-10 20:32:59 CET | user-b-martin-ece | 2. Dépôt dans S3 (bronze)
+Completed 887 Bytes/3.2 MiB (10.1 KiB/s) with 3 file(s) remainingupload: data/raw/_manifest.json to s3://user-b-martin-ece/defib/bronze/_manifest.json
+Completed 887 Bytes/3.2 MiB (10.1 KiB/s) with 2 file(s) remainingCompleted 445.0 KiB/3.2 MiB (4.4 MiB/s) with 2 file(s) remaining upload: data/raw/communes_occitanie.json to s3://user-b-martin-ece/defib/bronze/communes_occitanie.json
+Completed 445.0 KiB/3.2 MiB (4.4 MiB/s) with 1 file(s) remainingCompleted 3.2 MiB/3.2 MiB (11.4 MiB/s) with 1 file(s) remaining upload: data/raw/geodae_occitanie.csv to s3://user-b-martin-ece/defib/bronze/geodae_occitanie.csv
+2026-12-10 20:33:01  887 Bytes defib/bronze/_manifest.json
+2026-12-10 20:33:01  444.1 KiB defib/bronze/communes_occitanie.json
+2026-12-10 20:33:01    2.7 MiB defib/bronze/geodae_occitanie.csv
+=== 2026-12-10 20:33:03 CET | user-b-martin-ece | 3. Spark : bronze -> silver -> gold
+Warning: Ignoring non-Spark config property: parquet.block.size
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+/opt/spark/python/pyspark/testing/utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+[2026-12-10 20:33:15] Spark 4.3.0 démarré, base = s3a://user-b-martin-ece/defib (11.9 s)
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[2026-12-10 20:33:28] bronze : 18472 lignes, 15 colonnes (25.0 s)
+[2026-12-10 20:33:32] communes : 4446 lignes (29.2 s)
+  qualité | Ligne CSV mal formée (nombre de colonnes) : 0 lignes -> ligne supprimée (ex. )
+  qualité | Identifiant c_gid en double (même ligne exportée 2 fois) : 0 lignes -> une seule ligne gardée (ex. )
+  qualité | Coordonnées absentes ou non numériques : 0 lignes -> gardée pour le comptage (le département vient du code INSEE) (ex. )
+  qualité | Latitude et longitude inversées : 0 lignes -> valeurs échangées (ex. )
+  qualité | Coordonnées hors d'Occitanie (0/0, autre région, erreur de saisie) : 190 lignes -> coordonnées mises à NULL, ligne gardée (ex. 121788, 129533, 131475)
+  qualité | Code INSEE absent ou mal formé : 3121 lignes -> département déduit du code postal (ex. 121577, 121824, 126316)
+  qualité | Département du code INSEE différent de celui du code postal : 235 lignes -> le code INSEE fait foi (ex. 121788, 141348, 145188)
+  qualité | Hors Occitanie (seul le code postal était en Occitanie) : 125 lignes -> ligne supprimée (ex. 150492, 162474, 186007)
+  qualité | Code INSEE absent mais retrouvé (code postal + nom de commune) : 2978 lignes -> code INSEE complété pour le niveau commune (ex. 121577, 121824, 126316)
+  qualité | Code INSEE inconnu du référentiel ou introuvable (commune fusionnée, faute de frappe) : 137 lignes -> compté au département, pas à une commune (ex. 126333, 141013, 141022)
+  qualité | Signalé comme doublon par le producteur (c_doublon) : 337 lignes -> exclu du comptage (ex. 125891, 126480, 126482)
+  qualité | DAE mobile (dans un véhicule, sans adresse fixe) : 545 lignes -> exclu du comptage (ex. 127449, 127482, 127483)
+  qualité | État différent de « En fonctionnement » (hors service, absent, inconnu) : 118 lignes -> exclu du comptage (ex. 121759, 121813, 124063)
+  qualité | Doublon non signalé (même commune, même point à 10 m près) : 947 lignes -> exclu du comptage (on garde le plus petit c_gid) (ex. 337094, 401422, 401423)
+  qualité | Date d'installation illisible ou dans le futur : 10 lignes -> date mise à NULL (ex. 195194, 351150, 351152)
+[2026-12-10 20:34:41] silver : 18347 lignes, dont 16434 DAE comptés (97.5 s)
+[2026-12-10 20:34:56] silver écrit (112.7 s)
+[2026-12-10 20:35:08] gold écrit (124.5 s)
++----+-------------------+----------+-----------+------+------------------+-----------------+---------------------+----------------+-----------------+---------------------+-----------------+
+|dept|departement        |population|nb_communes|nb_dae|nb_dae_acces_libre|communes_sans_dae|pop_communes_sans_dae|dae_pour_10k_hab|habitants_par_dae|part_pop_sans_dae_pct|rang_moins_equipe|
++----+-------------------+----------+-----------+------+------------------+-----------------+---------------------+----------------+-----------------+---------------------+-----------------+
+|48  |Lozère             |76486     |152        |149   |118               |100              |24491                |19.48           |513.0            |32.0                 |1                |
+|30  |Gard               |770940    |350        |1713  |1159              |86               |41849                |22.22           |450.0            |5.4                  |2                |
+|11  |Aude               |379648    |433        |878   |698               |310              |89100                |23.13           |432.0            |23.5                 |3                |
+|31  |Haute-Garonne      |1471468   |586        |3534  |1845              |340              |125877               |24.02           |416.0            |8.6                  |4                |
+|46  |Lot                |176473    |312        |462   |340               |171              |59022                |26.18           |382.0            |33.4                 |5                |
+|34  |Hérault            |1230289   |341        |3375  |2189              |77               |33339                |27.43           |365.0            |2.7                  |6                |
+|82  |Tarn-et-Garonne    |265817    |195        |754   |504               |63               |21148                |28.37           |353.0            |8.0                  |7                |
+|66  |Pyrénées-Orientales|496855    |226        |1502  |1214              |2                |2678                 |30.23           |331.0            |0.5                  |8                |
+|81  |Tarn               |397352    |314        |1230  |803               |95               |31523                |30.95           |323.0            |7.9                  |9                |
+|32  |Gers               |192645    |458        |600   |431               |242              |49883                |31.15           |321.0            |25.9                 |10               |
+|65  |Hautes-Pyrénées    |231349    |469        |725   |463               |266              |46628                |31.34           |319.0            |20.2                 |11               |
+|12  |Aveyron            |279609    |285        |934   |752               |78               |29148                |33.4            |299.0            |10.4                 |12               |
+|09  |Ariège             |155722    |325        |578   |411               |153              |26290                |37.12           |269.0            |16.9                 |13               |
++----+-------------------+----------+-----------+------+------------------+-----------------+---------------------+----------------+-----------------+---------------------+-----------------+
+
+Total Occitanie : 16434 DAE comptés pour 6,124,653 habitants
+=== 2026-12-10 20:35:12 CET | user-b-martin-ece | 4. Vérification indépendante avec DuckDB
+[2026-12-10 20:35:14] DuckDB 2.0.1 : recalcul en 1.19 s
+dept         departement  nb_dae  population  dae_pour_10k_hab  nb_dae_duckdb  population_duckdb  dae_pour_10k_duckdb  ecart_dae  ecart_pop
+  48              Lozère     149       76486             19.48            149            76486.0                19.48          0        0.0
+  30                Gard    1713      770940             22.22           1713           770940.0                22.22          0        0.0
+  11                Aude     878      379648             23.13            878           379648.0                23.13          0        0.0
+  31       Haute-Garonne    3534     1471468             24.02           3534          1471468.0                24.02          0        0.0
+  46                 Lot     462      176473             26.18            462           176473.0                26.18          0        0.0
+  34             Hérault    3375     1230289             27.43           3375          1230289.0                27.43          0        0.0
+  82     Tarn-et-Garonne     754      265817             28.37            754           265817.0                28.37          0        0.0
+  66 Pyrénées-Orientales    1502      496855             30.23           1502           496855.0                30.23          0        0.0
+  81                Tarn    1230      397352             30.95           1230           397352.0                30.95          0        0.0
+  32                Gers     600      192645             31.15            600           192645.0                31.15          0        0.0
+  65     Hautes-Pyrénées     725      231349             31.34            725           231349.0                31.34          0        0.0
+  12             Aveyron     934      279609             33.40            934           279609.0                33.40          0        0.0
+  09              Ariège     578      155722             37.12            578           155722.0                37.12          0        0.0
+OK : DuckDB retrouve exactement le résultat de Spark pour les 13 départements
+=== 2026-12-10 20:35:14 CET | user-b-martin-ece | 5. Contenu final du bucket
+2026-12-10 20:33:01  887 Bytes defib/bronze/_manifest.json
+2026-12-10 20:33:01  444.1 KiB defib/bronze/communes_occitanie.json
+2026-12-10 20:33:01    2.7 MiB defib/bronze/geodae_occitanie.csv
+2026-12-10 20:35:08    0 Bytes defib/gold/dae_par_commune/_SUCCESS
+2026-12-10 20:35:07   75.5 KiB defib/gold/dae_par_commune/part-00000-e0a7b1c7-cceb-4b59-9319-8a85ba66e771-c000.snappy.parquet
+2026-12-10 20:35:02    0 Bytes defib/gold/dae_par_departement/_SUCCESS
+2026-12-10 20:35:01    4.3 KiB defib/gold/dae_par_departement/part-00000-09505929-3e65-4857-98cf-2dfb65f247c3-c000.snappy.parquet
+2026-12-10 20:35:05    0 Bytes defib/gold/dae_par_departement_csv/_SUCCESS
+2026-12-10 20:35:04  971 Bytes defib/gold/dae_par_departement_csv/part-00000-189bde2d-3c79-4f11-8541-5865d3c163ca-c000.csv
+2026-12-08 20:37:48    0 Bytes defib/logs/.gitkeep
+2026-12-08 22:06:47    1.1 KiB defib/logs/01_extract.log
+2026-12-08 22:06:47  805 Bytes defib/logs/02_upload.log
+2026-12-08 22:06:47    6.3 KiB defib/logs/03_spark.log
+2026-12-08 22:06:47    2.1 KiB defib/logs/04_verify.log
+2026-12-08 22:06:47  522 Bytes defib/logs/05_benchmark.log
+2026-12-08 22:06:47    1.6 KiB defib/logs/05_bucket.log
+2026-12-08 22:06:47   12.3 KiB defib/logs/run_all.log
+2026-12-10 20:34:51    0 Bytes defib/silver/communes/_SUCCESS
+2026-12-10 20:34:51   71.6 KiB defib/silver/communes/part-00000-2639873b-cb7a-4bb2-99c4-654987e84356-c000.snappy.parquet
+2026-12-10 20:34:50    0 Bytes defib/silver/dae/_SUCCESS
+2026-12-10 20:34:48  333.8 KiB defib/silver/dae/part-00000-6c55f7da-d247-4235-9970-a41ced09304e-c000.snappy.parquet
+2026-12-10 20:34:49  336.2 KiB defib/silver/dae/part-00001-6c55f7da-d247-4235-9970-a41ced09304e-c000.snappy.parquet
+2026-12-10 20:34:49  333.0 KiB defib/silver/dae/part-00002-6c55f7da-d247-4235-9970-a41ced09304e-c000.snappy.parquet
+2026-12-10 20:34:49  333.3 KiB defib/silver/dae/part-00003-6c55f7da-d247-4235-9970-a41ced09304e-c000.snappy.parquet
+2026-12-10 20:34:56    0 Bytes defib/silver/quality_report/_SUCCESS
+2026-12-10 20:34:56    1.7 KiB defib/silver/quality_report/part-00000-aec85651-a5e1-4e28-8f2b-8d3d50fb24ef-c000.csv
+=== 2026-12-10 20:35:16 CET | user-b-martin-ece | Terminé

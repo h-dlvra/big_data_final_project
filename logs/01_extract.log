@@ -1,0 +1,46 @@
+Géo'DAE national : 81,648,194 octets téléchargés
+Lignes nationales : 193,958 ; lignes gardées (Occitanie) : 18,472
+Communes (API Géo) : 4,446, 454,753 octets
+{
+  "download_utc": "2026-12-10T19:32:49+00:00",
+  "geodae_url": "https://www.data.gouv.fr/api/1/datasets/r/edb6a9e1-2f16-4bbf-99e7-c3eb6b90794c",
+  "geodae_national_bytes": 81648194,
+  "geodae_national_rows": 193958,
+  "geodae_kept_rows": 18472,
+  "geodae_kept_columns": [
+    "c_gid",
+    "c_com_insee",
+    "c_com_cp",
+    "c_lat_coor1",
+    "c_long_coor1",
+    "c_etat_fonct",
+    "c_doublon",
+    "c_dae_mobile",
+    "c_com_nom",
+    "c_acc_lib",
+    "c_acc",
+    "c_date_instal",
+    "c_etat_valid",
+    "c_nom",
+    "c_expt_rais"
+  ],
+  "communes_url": "https://geo.api.gouv.fr/communes?codeRegion=76&fields=nom,code,codesPostaux,codeDepartement,population&format=json",
+  "communes_rows": 4446,
+  "raw_total_bytes": 3308516,
+  "departements": [
+    "09",
+    "11",
+    "12",
+    "30",
+    "31",
+    "32",
+    "34",
+    "46",
+    "48",
+    "65",
+    "66",
+    "81",
+    "82"
+  ]
+}
+OK : données brutes = 3,308,516 octets (3.31 Mo)
