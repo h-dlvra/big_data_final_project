@@ -12,7 +12,7 @@
 | Producer | French Ministry of Health | INSEE, through the API Géo (Etalab) |
 | URL | https://www.data.gouv.fr/datasets/geodae-base-nationale-des-defibrillateurs | https://geo.api.gouv.fr/communes?codeRegion=76 |
 | License | Licence Ouverte 2.0 | Licence Ouverte 2.0 |
-| Downloaded on | 2026-12-10 | 2026-12-10 |
+| Downloaded on | 2026-12-05 | 2026-12-05 |
 | Raw file | `geodae_occitanie.csv`, 2.85 MB, 18,472 rows | `communes_occitanie.json`, 0.45 MB, 4,446 communes |
 
 Total raw size: **3.31 MB**. The national file (~78 MB) is above the 5 MB limit, so `src/extract_raw.py` keeps the rows of the 13 départements of Occitanie and a subset of columns, without changing any value.
